@@ -1,324 +1,55 @@
 # Supabase Web Client
 
-A lightweight, browser-based client for interacting with Supabase databases through REST API. This tool provides a user-friendly interface to perform database operations, authentication, and API exploration without writing code.
-
-## 🚀 Features
-
-### 📊 Database Operations
-
-- **Select Data**: Query tables with filtering, ordering, and pagination
-- **Insert Data**: Add new records to tables with JSON input
-- **Update Data**: Modify existing records with filters
-- **Delete Data**: Remove records with safety confirmations
-
-### 🔍 API Explorer
-
-- **OpenAPI Specification**: Fetch and view complete API documentation
-- **Table Discovery**: Automatically discover all tables and their schemas
-- **RPC Functions**: List and execute stored procedures/functions
-
-### 🔐 Authentication
-
-- **User Sign Up**: Register new users with email/password
-- **User Sign In**: Authenticate and obtain access tokens
-- **User Info**: Retrieve current user information
-- **Token Management**: Automatically handle access tokens
-
-### ⚡ Advanced Features
-
-- **Custom Tokens**: Support for custom access tokens
-- **RPC Function Calls**: Execute PostgreSQL functions with parameters
-- **Collapsible JSON Viewer**: Clean, organized response display
-- **Local Storage**: Persistent configuration across sessions
-
-## 📋 Prerequisites
-
-- A Supabase project (create one at [supabase.com](https://supabase.com))
-- Your Supabase project URL
-- Your Supabase anon/public API key
-- A modern web browser
-
-## 🛠️ Installation
-
-1. **Download the file**:
-
-   ```bash
-   git clone <repository-url>
-   cd supabase-web-client
-   ```
-
-2. **Open in browser**:
-   - Simply open `index.html` in your web browser
-   - No build process or dependencies required
-   - Works completely client-side
-
-## ⚙️ Configuration
-
-1. **Get Your Supabase Credentials**:
-
-   - Go to your Supabase project dashboard
-   - Navigate to Settings → API
-   - Copy your Project URL and anon/public key
-
-2. **Configure the Client**:
-
-   - Open the application in your browser
-   - Navigate to the "Configuration" tab (automatically shown on first load)
-   - Enter your Supabase URL (e.g., `https://your-project.supabase.co`)
-   - Enter your Supabase anon key
-   - Optionally enter an access token (for authenticated requests)
-   - Click "Save Configuration"
-
-3. **Configuration Storage**:
-   - Settings are stored in browser's localStorage
-   - Credentials persist across browser sessions
-   - Use "Clear Token" to remove stored access token
-
-## 📖 Usage Guide
-
-### 🔍 API Explorer
-
-**Fetch OpenAPI Specification**:
-
-- View your complete API schema
-- Discover available endpoints
-- Understand request/response formats
-
-**List Tables**:
-
-- Automatically discover all tables in your database
-- View column names for each table
-- Quick reference for database structure
-
-**List RPC Functions**:
-
-- Discover all stored procedures
-- View function parameters
-- Quick-launch functions directly from the list
-
-### 📊 Select Data
-
-Query your database tables:
-
-1. **Table Name**: Enter the table name (e.g., `users`, `posts`)
-2. **Select Columns**: Specify columns (use `*` for all)
-   - Example: `id, name, email`
-3. **Filter**: Apply PostgREST filters (optional)
-   - Example: `id=eq.1` (equals)
-   - Example: `age=gt.18` (greater than)
-   - Example: `name=like.*John*` (pattern match)
-4. **Order By**: Sort results (optional)
-   - Example: `created_at.desc`
-   - Example: `name.asc`
-5. **Limit**: Number of records to return
-
-### ➕ Insert Data
-
-Add new records to tables:
-
-1. **Table Name**: Target table
-2. **JSON Data**: Enter JSON object or array
-   ```json
-   {
-     "name": "John Doe",
-     "email": "john@example.com",
-     "age": 30
-   }
-   ```
-   Or insert multiple records:
-   ```json
-   [
-     { "name": "John", "email": "john@example.com" },
-     { "name": "Jane", "email": "jane@example.com" }
-   ]
-   ```
-
-### ✏️ Update Data
-
-Modify existing records:
-
-1. **Table Name**: Target table
-2. **Filter**: Specify which records to update (required)
-   - Example: `id=eq.1`
-3. **JSON Data**: Fields to update
-   ```json
-   {
-     "name": "Jane Doe",
-     "status": "active"
-   }
-   ```
-
-### 🗑️ Delete Data
-
-Remove records from tables:
-
-1. **Table Name**: Target table
-2. **Filter**: Specify which records to delete (required)
-   - Example: `id=eq.1`
-3. **Confirmation**: Safety prompt before deletion
-
-⚠️ **Warning**: Deletions are permanent and cannot be undone!
-
-### ⚡ RPC Functions
-
-Execute PostgreSQL functions:
-
-1. **Function Name**: Name of the stored procedure
-2. **Parameters**: JSON object with function parameters
-   ```json
-   {
-     "param1": "value1",
-     "param2": 123
-   }
-   ```
-3. Use `{}` for functions with no parameters
-
-### 🔐 Authentication
-
-**Sign Up**:
-
-- Enter email and password
-- User receives confirmation email
-- Check inbox to verify account
-
-**Sign In**:
-
-- Enter credentials
-- Receive access token
-- Token stored automatically for authenticated requests
-
-**Get Current User**:
-
-- Requires active session (signed in)
-- Displays user information and metadata
-
-## 🔧 PostgREST Filter Operators
-
-Common filter operators for querying data:
-
-| Operator | Description              | Example                      |
-| -------- | ------------------------ | ---------------------------- |
-| `eq`     | Equals                   | `id=eq.1`                    |
-| `neq`    | Not equals               | `status=neq.inactive`        |
-| `gt`     | Greater than             | `age=gt.18`                  |
-| `gte`    | Greater than or equal    | `price=gte.100`              |
-| `lt`     | Less than                | `age=lt.65`                  |
-| `lte`    | Less than or equal       | `price=lte.1000`             |
-| `like`   | Pattern match            | `name=like.*John*`           |
-| `ilike`  | Case-insensitive pattern | `email=ilike.*@GMAIL.COM`    |
-| `is`     | Check for exact value    | `deleted=is.null`            |
-| `in`     | In list                  | `status=in.(active,pending)` |
-
-## 🔒 Security Considerations
-
-⚠️ **Important Security Notes**:
-
-1. **Anon Key Exposure**: The anon key is meant to be public but has limited permissions
-2. **Row Level Security (RLS)**: Always enable RLS on your Supabase tables
-3. **Production Use**: For production, implement proper authentication and authorization
-4. **Token Storage**: Tokens are stored in localStorage (client-side)
-5. **HTTPS Only**: Always use this tool over HTTPS in production
-6. **Sensitive Data**: Don't store service role keys in the client
-
-### Best Practices:
-
-- Use this tool for development and testing
-- Enable Row Level Security on all tables
-- Use the anon key, not the service role key
-- Implement proper policies in Supabase
-- For pentesting, ensure you have proper authorization
-
-## 🎯 Use Cases
-
-### Development
-
-- Rapid prototyping and testing
-- Database exploration
-- API endpoint testing
-- Schema validation
-
-### Testing
-
-- Manual QA testing
-- Data verification
-- API behavior testing
-- Authentication testing
-
-### Penetration Testing
-
-- API security assessment
-- Permission testing
-- Authentication bypass testing
-- Data access verification
-
-⚠️ **Note**: Always ensure you have proper authorization before performing security testing.
-
-## 🐛 Troubleshooting
-
-### Connection Issues
-
-- Verify Supabase URL is correct (format: `https://xxx.supabase.co`)
-- Check anon key is valid
-- Ensure project is not paused
-- Check browser console for errors
-
-### Authentication Errors
-
-- Verify email confirmation is complete
-- Check if email auth is enabled in Supabase
-- Ensure access token is valid
-- Try clearing token and signing in again
-
-### Query Errors
-
-- Verify table name spelling
-- Check column names exist
-- Ensure RLS policies allow access
-- Validate JSON syntax for inserts/updates
-
-### CORS Errors
-
-- This tool makes direct API calls from the browser
-- CORS should be handled by Supabase automatically
-- If issues persist, check Supabase CORS settings
-
-## 💡 Tips and Tricks
-
-1. **Use the API Explorer First**: Discover tables and functions before querying
-2. **Save Filters**: Common filters can be saved in browser bookmarks
-3. **JSON Validation**: Use browser dev tools to validate JSON before submitting
-4. **Batch Operations**: Use array format in Insert to add multiple records
-5. **Collapsible Results**: Click response headers to collapse/expand large JSON
-
-## 🔄 Updates and Maintenance
-
-This tool is self-contained in a single HTML file:
-
-- No dependencies to update
-- No build process required
-- Works offline (after initial load of Tailwind CSS)
-- Can be versioned with git
-
-## 📝 API Reference
-
-Based on PostgREST and Supabase APIs:
-
-- [PostgREST Documentation](https://postgrest.org/)
-- [Supabase REST API](https://supabase.com/docs/guides/api)
-- [Supabase Auth API](https://supabase.com/docs/reference/javascript/auth-api)
-
-## 🤝 Contributing
-
-Feel free to submit issues and enhancement requests!
-
-## 📄 License
-
-This project is open source and available for personal and commercial use.
-
-## ⚠️ Disclaimer
-
-This tool is provided as-is for development, testing, and authorized security assessment purposes. Users are responsible for ensuring they have proper authorization before accessing any database or performing security testing. The authors are not responsible for any misuse or damage caused by this tool.
-
----
-
-**Made with ❤️ for Supabase developers and security researchers**
+A static, zero-build web client for Supabase. Plain HTML, CSS and JavaScript, no frameworks and no CDN dependencies. Use it to browse and edit data, test every Auth flow, manage Storage, watch Realtime and call Edge Functions straight from the browser.
+
+## Run it
+
+Any static server works. Serving over `http(s)` is required for OAuth, magic-link and PKCE redirects to come back to the app:
+
+```bash
+python3 -m http.server 8080   # then open http://localhost:8080
+```
+
+You can also open `index.html` directly (`file://`). Everything works except auth redirects.
+
+Add `http://localhost:8080` (or wherever you host it) under **Auth → URL Configuration → Redirect URLs** in your Supabase dashboard.
+
+## Features
+
+| Area | What you can do |
+| --- | --- |
+| **Connections** | Multiple projects, legacy JWT keys **and** new `sb_publishable_…` / `sb_secret_…` keys, optional secret key, custom token, per-connection schema, test, import/export, duplicate |
+| **Role switcher** | Send each request as *auto*, *anon*, *user session*, *service/secret* or *custom token*. The headers are built correctly for both key formats |
+| **Schema** | Tables, views, columns, types, PKs, FKs and relationships, plus functions with their parameters. Download the OpenAPI spec. Falls back to the secret key when the project limits the spec to secret keys |
+| **Table Editor** | Data grid with sorting, a filter builder (all PostgREST operators plus `not`), custom `select` (embedded relations), pagination with exact, planned or estimated count. Insert by form or bulk JSON, upsert or ignore duplicates with `on_conflict`, edit and delete by primary key, bulk update and delete on filters, CSV/JSON export, copy as cURL |
+| **RPC** | Parameter forms generated from the schema. GET or POST, count, single-object responses, extra query options |
+| **Auth** | Sign in with email or phone and password, magic link and OTP (email, SMS, WhatsApp), verify with a code or `token_hash`, OAuth with **PKCE** or implicit flow, anonymous sign-in, SAML SSO, ID token sign-in, sign up, password recovery, resend, update user, reauthenticate, identities, refresh and auto-refresh, sign out (local/global/others), paste a session |
+| **MFA** | AAL/AMR status, TOTP enrollment with a QR code, phone factors, challenge and verify, unenroll |
+| **Admin** (secret key) | List, create, edit, ban, delete and invite users, generate links |
+| **Storage** | Buckets (create, edit, empty, delete), folder browser, drag-and-drop upload, overwrite, preview for image, video, audio, PDF and text, download, signed and public URLs, move, copy, delete |
+| **Realtime** | Join a channel and listen to Postgres changes, send broadcasts, track presence, view a live message log |
+| **Edge Functions** | Invoke with any method, sub-path, headers, body or region |
+| **API Console** | Send a raw request to any endpoint. Includes presets, role override, copy as cURL, and <kbd>Ctrl/⌘ + Enter</kbd> to send |
+| **History** | Last 100 requests with status and timing. Copy any of them as cURL or reopen it in the console |
+
+The app also has light and dark themes, a mobile layout, toasts, and keyboard shortcuts (<kbd>1</kbd>–<kbd>9</kbd> switch views).
+
+## Structure
+
+```
+index.html            app shell
+css/app.css           design tokens, layout, components (light/dark)
+js/core.js            state, localStorage, events, HTTP client, auth headers, DOM helper
+js/ui.js              toasts, modals, JSON tree, response panel, data grid, schema loader
+js/auth.js            GoTrue session handling, PKCE, redirects, auto-refresh
+js/app.js             router, top bar, boot
+js/views/*.js         one file per screen
+```
+
+Scripts are classic (not ES modules), so the app also runs from `file://`. Each view registers itself on `App.views` with `{ title, icon, section, render(root, params) }`.
+
+## Security notes
+
+- Keys, sessions and history are kept in this browser's `localStorage` only.
+- A **secret / service_role key bypasses RLS**. Only add one on a machine you trust.
+- Export leaves out secret keys.
